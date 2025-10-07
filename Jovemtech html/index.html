@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="icon" type="image/png" href="logo-jovemtech-vertical.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathan Nunes - Desenvolvedor Front-end</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-text">JN</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="sobre-mim.html" class="nav-link">Sobre mim</a>
+            <a href="curriculo.html" class="nav-link">Currículo</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="texto">
+            <div class="greeting">👋 Olá, eu sou</div>
+            <h1 class="main-title">
+                <span class="title-line">Jonathan Nunes</span>
+                <span class="title-line typing-text">Desenvolvedor Front-end</span>
+            </h1>
+            <p class="description">
+                Eleve seu negócio digital a outro nível com um <span class="highlight">Front-end de qualidade!</span>
+                Especialista em React, HTML e CSS. Transformo ideias em experiências digitais incríveis.
+            </p>
+            
+            <div class="skills-preview">
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">HTML5</span>
+            </div>
+
+            <div class="botoes">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-primary">
+                    <span>📷 Instagram</span>
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <span>💻 GitHub</span>
+                </a>
+                <a href="#contato" class="btn btn-outline">
+                    <span>💬 Conversar</span>
+                </a>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Projetos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3+</span>
+                    <span class="stat-label">Anos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Dedicado</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="imagem">
+            <div class="image-container">
+                <div class="image-glow"></div>
+                <img src="perfil.jpg" alt="Jonathan Nunes - Desenvolvedor Front-end" class="profile-img">
+                <div class="floating-elements">
+                    <div class="floating-element element-1">⚡</div>
+                    <div class="floating-element element-2">🚀</div>
+                    <div class="floating-element element-3">💡</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animação de digitação
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Inicializar animações quando a página carregar
+        window.addEventListener('load', function() {
+            const typingElement = document.querySelector('.typing-text');
+            if (typingElement) {
+                const originalText = typingElement.textContent;
+                typeWriter(typingElement, originalText, 150);
+            }
+
+            // Animar estatísticas
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const finalValue = stat.textContent;
+                const isPercentage = finalValue.includes('%');
+                const isPlus = finalValue.includes('+');
+                const numericValue = parseInt(finalValue.replace(/[^\d]/g, ''));
+                
+                let currentValue = 0;
+                const increment = numericValue / 50;
+                
+                const counter = setInterval(() => {
+                    currentValue += increment;
+                    if (currentValue >= numericValue) {
+                        currentValue = numericValue;
+                        clearInterval(counter);
+                    }
+                    
+                    let displayValue = Math.floor(currentValue);
+                    if (isPlus) displayValue += '+';
+                    if (isPercentage) displayValue += '%';
+                    
+                    stat.textContent = displayValue;
+                }, 50);
+            });
+
+            // Efeito parallax suave nas partículas
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const particles = document.querySelectorAll('.particle');
+                
+                particles.forEach((particle, index) => {
+                    const speed = (index + 1) * 0.5;
+                    particle.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+        });
+
+        // Efeitos de hover nos botões
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.05)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
